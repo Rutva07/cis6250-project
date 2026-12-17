@@ -1,0 +1,26 @@
+{
+  "references": 23,
+  "figures": [
+    "ablation",
+    "baseline",
+    "lyapunov",
+    "markov",
+    "modes",
+    "overlap",
+    "paths",
+    "phase",
+    "phase_runs",
+    "range",
+    "robust",
+    "schedules"
+  ],
+  "pages": 19,
+  "main_pages": 8,
+  "reference_pages": 1,
+  "appendix_pages": 10,
+  "bibtex": "pass",
+  "overfull_boxes": 0,
+  "unresolved_references": 0,
+  "pdf_sha256": "a0230580673253f540c0b297149f43059ed54edf6a3a60681f2f75cec2cc62b6",
+  "underfull_messages": 8
+}

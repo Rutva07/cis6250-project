@@ -1,0 +1,129 @@
+\section{Proofs for Fixed Delays, Periodic Updates and Small Steps}\label{app:math}
+
+\subsection{History transitions}
+Let $L=D+1$. For $0\le j\le L$ define the coefficient of the sample $j$ rounds old by
+$c_i(j,d)=(1+\beta_i)\mathbf 1_{\{j=d\}}-\beta_i\mathbf 1_{\{j=d+1\}}$.
+Here $\mathbf 1$ denotes an indicator. The top row of blocks in $M_{a,b}$ computes the next pair using \cref{eq:update}. The other rows shift the history by one round.
+\begin{equation}\label{eq:lift}
+ B_j=\begin{pmatrix}
+ \mathbf 1_{\{j=0\}} & -h c_x(j,a)\\
+ h c_y(j,b) & \mathbf 1_{\{j=0\}}
+ \end{pmatrix},\qquad
+ M_{a,b}=\begin{pmatrix}
+ B_0&B_1&\cdots&B_L\\
+ I_2&0&\cdots&0\\
+ &\ddots&\ddots&\vdots\\
+ 0&&I_2&0
+ \end{pmatrix}.
+\end{equation}
+Even when an age is zero, $B_0$ retains both diagonal ones. We write $M_a=M_{a,D-a}$ for fixed $D$.
+
+\subsection{Characteristic polynomial for \cref{prop:sum}}
+For $z\ne0$, eliminate the last $L$ block rows of $zI-M_{a,b}$. Their diagonal blocks $zI_2$ contribute $z^{2L}$ to the determinant, and the shift equations express block $j$ as $z^{-j}$ times block zero. Using $a+b=D$ gives
+\[
+ \det(zI-M_{a,b})=z^{2L}\det\left(zI_2-\sum_{j=0}^L B_jz^{-j}\right)
+ =z^D\underbrace{\left[z^{D+2}(z-1)^2+h^2q_x(z)q_y(z)\right]}_{f_h(z)}.
+\]
+This proves \cref{eq:char} also at zero, since the two polynomials agree everywhere else. For $h>0$, the multiplicity at zero is $D$ plus one for each vanishing weight, since then $q_i(z)=z$. Even when $D=0$ and both weights vanish, the coefficient of $z^2$ is $1+h^2>0$.
+
+\subsection{Finding the endpoint in \cref{thm:threshold}}
+For $i=x,y$ set $k_i=1+2\beta_i$ and $\alpha_i(u)=\arg(\cos u+\mathrm i k_i\sin u)$ in $[0,\pi/2]$. Define
+\begin{align}
+ H(u)&=(D+2)u-\tfrac12(\alpha_x(u)+\alpha_y(u)),\label{eq:phase}\\
+ L_i(u)&=1+(k_i^2-1)\sin^2 u,\qquad
+ B(u)=\frac{2\sin u}{[L_x(u)L_y(u)]^{1/4}},\quad 0\le u\le\pi/2.\label{eq:gain}
+\end{align}
+When $\bx+\by>D+1$, the endpoint is $\hc=B(u_*)$, where $u_*$ is the unique positive zero of $H$.
+
+\begin{proof}
+\emph{Roots near one.} At $h=0$ there is a double root at one and all other roots are zero. Write $z=e^s$ near one and take the analytic square root equal to one at $s=0$. Then $f_h(z)=0$ becomes
+\[
+ (e^s-1)e^{(D+2)s/2}=\pm\mathrm i h\sqrt{q_x(e^s)q_y(e^s)}.
+\]
+The derivative of the left side at $s=0$ is one, so each sign gives a local analytic branch. The left side is $s+(D+3)s^2/2+O(s^3)$ and the square root is $1+(2+\bx+\by)s/2+O(s^2)$. Comparing coefficients gives
+\begin{equation}\label{eq:small}
+ s_\pm=\pm\mathrm i h+\tfrac12(D+1-\bx-\by)h^2+O(h^3).
+\end{equation}
+Thus for small positive $h$ these two roots start inside the unit circle if $\bx+\by>D+1$ and outside if $\bx+\by<D+1$. The other roots stay inside by continuity.
+
+\emph{Unit-circle contacts.} Write $G(z)=-z^{D+2}(z-1)^2/[q_x(z)q_y(z)]$. On the upper semicircle $z=e^{2\mathrm i u}$, we have $q_i(z)=e^{\mathrm i u}(\cos u+\mathrm i k_i\sin u)$, so
+\[
+ G(e^{2\mathrm i u})=B(u)^2e^{2\mathrm i H(u)}.
+\]
+Since $G(z)=h^2$ at a root, contact requires $H(u)\in\pi\mathbb Z$ and $h=B(u)$. Conjugation covers the lower semicircle, and $f_h(1)=h^2$ excludes $u=0$. The gain $B$ increases strictly because $B^4$ is $16$ times the product of the two increasing functions $x/[1+(k_i^2-1)x]$ at $x=\sin^2u$.
+
+Since $\alpha_i'=k_i/L_i$, $H'$ is nondecreasing and strictly increasing if either weight is positive. Also
+\[
+ H(0)=0,\qquad H'(0)=D+1-\bx-\by,\qquad H(\pi/2)=(D+1)\pi/2 .
+\]
+For $u>0$, $H(u)>-\pi/2$, so the phase cannot reach a negative multiple of $\pi$. If $H'(0)<0$, the phase first decreases, then returns to zero at a unique $u_*>0$. This return gives the first contact because $B$ increases. If $H'(0)\ge0$, the phase increases from zero. In either case, every contact has $H'(u)>0$.
+
+\emph{Crossing direction.} Set $W=zG'(z)/G(z)$. Differentiating $\log G(e^{2\mathrm i u})$ locally gives $2\mathrm i W$. Comparing imaginary parts yields $\Rea W=H'(u)>0$ at each contact, including $z=-1$ by continuity. Thus $G'\ne0$, and differentiating $G(z)=h^2$ along the root branch gives
+\[
+ \frac{d\log|z|}{d\log h}=2\Rea(1/W)>0.
+\]
+Every crossing is outward. If $H'(0)<0$, stability therefore holds exactly for $0<h<B(u_*)$. If $H'(0)>0$, the roots already outside for small $h$ cannot return. At equality, strict stability at any fixed $h>0$ would persist after slightly decreasing a positive weight, contradicting the preceding case.
+\end{proof}
+
+\paragraph{Two useful cases.}
+For $D=0$ and $\beta=1$, $\tan(2u_*)=3\tan u_*$ gives $\tan^2u_*=1/3$ and $\hc=1/\sqrt3$ \citep{montbrun}. For $D=1$ and $\beta=2$, solving $\tan(3u_*)=5\tan u_*$ with $0<3u_*<\pi/2$ gives the following values for the proof in \cref{app:exact}.
+\begin{equation}\label{eq:critical}
+ \tan^2u_*=1/7,\qquad \hc=1/\sqrt8,\qquad \cos(2u_*)=3/4.
+\end{equation}
+
+For equal weights, the condition for a stable positive step is $\beta>(D+1)/2$. In particular, a shared delay $m$ gives $D=2m$, so the WOGDA choice $\beta=m+n$ satisfies the condition for $n>1/2$. Stronger prediction can still narrow the stable interval because $\hc\le B(\pi/2)=2/(1+2\beta)$, which tends to zero as $\beta$ increases.
+
+\subsection{Periodic stability and cyclic shifts in \cref{prop:mono}}
+Let $R_j$ and $S_j$ be the products for the first $j$ and remaining $p-j$ rounds of $w$, with $R_0=I$. Then $P_w=S_jR_j$ and $z_{mp+j}=R_jP_w^m z_0$ for $0\le j<p$. If $r_w<q<1$, Jordan form gives $\norm{P_w^m}\le C_1q^{pm}$, as the exponential margin absorbs any polynomial factor. Taking $C=C_1\max_{j<p}q^{-j}\norm{R_j}$ proves \cref{eq:uest}. Conversely, applying that bound at period ends forces $\rho(P_w)<1$.
+
+For the exact rate between periods, use
+\[
+ \norm{P_w^{m+1}}\le\norm{S_j}\,\norm{R_jP_w^m},\qquad
+ \norm{R_jP_w^m}\le\norm{R_j}\,\norm{P_w^m}.
+\]
+Taking $(mp+j)$th roots and using $\norm{P_w^m}^{1/m}\to\rho(P_w)$ gives $r_w$ at every phase. If the radius is zero, $P_w$ is nilpotent. A cyclic shift swaps $S_jR_j$ with $R_jS_j$. Their characteristic polynomials agree by $\det(I-uAB)=\det(I-uBA)$, even for singular factors. Taking the largest of the finitely many phase constants gives a bound valid from any starting point.
+
+\subsection{From a periodic test to arbitrary switching}
+For $\MM=\{M_a:0\le a\le D\}$, the joint spectral radius \citep{rota} is
+\begin{equation}\label{eq:jsr}
+ \widehat\rho(\MM)=\limsup_{\ell\to\infty}\max_{|w|=\ell}\norm{P_w}^{1/\ell}.
+\end{equation}
+If $\widehat\rho<q<1$, all sufficiently long products satisfy $\norm{P_w}\le q^{|w|}$. Finitely many shorter products determine the prefactor in \cref{eq:uest}. Conversely, that uniform bound gives $\widehat\rho\le q<1$. Repeating $w$ shows $\widehat\rho\ge r_w$, so a growing period rules out uniform stability. A finite list of stable periods gives only lower bounds.
+
+\newpage
+\subsection{Proof of \cref{thm:small}}
+Let $J=\J$. This matrix rotates a scalar pair by a quarter turn. We first bound the effect of the older samples, then show that every sufficiently long stretch of rounds reduces the maximum norm.
+
+\begin{proof}
+Let $L=D+1$ and $m_t=\max_{0\le j\le3L}\norm{s_{t-j}}$ for $t\ge3L$. The finite-memory estimate below gives
+\begin{align}
+ s_{t+1}&=(I+hJ-h^2 \Lambda_t)s_t+e_t,\label{eq:memory}\\
+ \Lambda_t&=\diag(\bx-a_t,\by-b_t),\quad
+ \norm{e_t}\le C_0h^3m_t .\nonumber
+\end{align}
+The constant $C_0$ is independent of the word. Put $\delta=\min(\bx,\by)-D-1/2>0$. The squared matrix norm of the main term is at most $1-2\delta h^2+O(h^3)$ uniformly, since $J\T=-J$ and $J\T J=I$. For small enough $h$, the one-step bound is $\norm{s_{t+1}}\le(1-\delta h^2/2)m_t$, absorbing the remainder. The window maximum cannot increase and after $3L+1$ steps each old entry has been replaced. Thus $m_{t+3L+1}\le(1-\delta h^2/2)m_t$. The first $3L$ rounds have a uniform bound because only finitely many products of that length are possible. Iterating the window bound proves the claim.
+
+\paragraph{Bounding the remainder.}
+For \cref{thm:small} set $K_0=\sqrt{2}\max(1+2\bx,1+2\by)$ and write $\Delta s_i=s_{i+1}-s_i$. A stacked pair of extrapolated signed components is a linear map of the lag window with Euclidean output norm bounded by $K_0$ times the maximum input norm. For $t\ge3L$ and $t-2L\le i\le t-1$ this yields $\norm{\Delta s_i}\le hK_0m_t$. Telescoping gives $\norm{s_{t-j}-s_t}\le2LhK_0m_t$ for $0\le j\le2L$. In the increment at $i\in[t-L,t-1]$, replace every sampled vector by $s_t$. The weights on each side sum to one, so
+\[
+ \norm{\Delta s_i-hJs_t}\le2L K_0^2 h^2m_t,\qquad
+ \norm{s_{t-j}-s_t+jhJs_t}\le2L^2 K_0^2 h^2m_t\quad(0\le j\le L).
+\]
+Substitute these expansions into the current extrapolation. In the first update, the predicted $y$ changes by $(\bx-a_t)h x_t$ to first order. In the second, the predicted $x$ changes by $-(\by-b_t)h y_t$. Multiplying by $-h$ and $h$, respectively, gives the negative diagonal term in \cref{eq:memory}. Applying the same $K_0$ bound to the errors gives $C_0=2L^2K_0^3$.
+
+\paragraph{Choosing a step.} For $N=I+hJ-h^2 \Lambda_t$,
+\[
+ N\T N=I+h^2(I-2\Lambda_t)+h^3(J\Lambda_t-\Lambda_tJ)+h^4 \Lambda_t^2.
+\]
+Writing $b_*=\max(\bx,\by)+D$, a sufficient explicit choice is any small $h>0$ with
+$2b_*h+b_*^2 h^2\le\delta/2$, $C_0 h\le\delta/4$ and $3\delta h^2/2<1$. Then $\norm{N}\le\sqrt{1-3\delta h^2/2}\le1-3\delta h^2/4$. The remainder leaves the contraction claimed in the proof. The resulting per-step bound is $(1-\delta h^2/2)^{1/(3L+1)}$ up to a finite prefactor.
+\end{proof}
+
+\subsection{Proof of \cref{prop:svd}}
+Write $A=L\Sigma R\T$ with $L,R$ orthogonal and $\Sigma$ rectangular diagonal. The same basis works at every time because the payoff matrix is fixed and each player shares ages and weights across coordinates.
+
+\begin{proof}
+Apply $L\T$ and $R\T$ to every stored $x$ and $y$, respectively. In these coordinates the two gradient operators are $\Sigma$ and $\Sigma\T$. Permute the history to put all lags of each matched pair together, and scale as in \cref{eq:h}. Every transition is then block diagonal in the same basis. Multiplication preserves these blocks and the spectrum is their union. Unmatched null coordinates copy their current value while the earlier history shifts out. Each contributes a unit eigenvalue and transient zero modes.
+\end{proof}
+
+Thus decay on the active modes gives convergence to the projection of the initial current state onto the saddle set. When $A=0$ every current strategy is already a saddle. A stable scalar word at the largest singular value alone does not certify all intermediate modes for a switching schedule. For a constant schedule, the interval in \cref{thm:threshold} makes that shortcut valid.

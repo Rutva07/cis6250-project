@@ -1,0 +1,9 @@
+.venv/
+tmp/
+__pycache__/
+*.pyc
+paper/
+*.zip
+.DS_Store
+.ruff_cache/
+.pytest_cache/

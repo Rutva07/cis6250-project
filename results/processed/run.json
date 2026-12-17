@@ -1,0 +1,15 @@
+{
+  "seconds": 3.5804428749834187,
+  "system": "Darwin",
+  "release": "25.6.0",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sympy": "1.14.0",
+  "matplotlib": "3.11.2",
+  "constant_error": 4.218847493575595e-15,
+  "dense_error": 3.9968028886505635e-15,
+  "wogda_error": 5.10702591327572e-15,
+  "phase_mixed": 1352
+}
